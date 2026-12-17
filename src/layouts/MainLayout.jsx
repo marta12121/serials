@@ -1,9 +1,8 @@
 import SearchBar from '../components/SearchBar';
-import { Link, Outlet } from 'react-router-dom';
-import { useFavorites } from '../context/FavoritesContext';
+import { Outlet } from 'react-router-dom';
+import FavoritesLink from '../components/FavoritesLink';
 
 function MainLayout() {
-  const { likeSerials } = useFavorites();
   return (
     <>
       <div className="header-container">
@@ -12,9 +11,7 @@ function MainLayout() {
           alt="Logo"
         />
         <div className="btns-container">
-          <Link className="favourite" to="/favourites">
-            ♥ {likeSerials.length > 0 ? likeSerials.length : null}
-          </Link>
+          <FavoritesLink />
           <SearchBar />
         </div>
       </div>

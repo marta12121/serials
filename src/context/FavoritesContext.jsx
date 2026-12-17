@@ -20,6 +20,9 @@ export function FavoritesProvider({ children }) {
   function checkFavourSerials(serialId) {
     return likeSerials.some((serial) => serial.id === serialId);
   }
+  function clearFavorites() {
+    likeSerials.forEach((serial) => deleteSerials(serial.id));
+  }
   function saveReview(serial, review) {
     setLikeSerials((prev) => {
       const isFavorite = prev.some((favorite) => favorite.id === serial.id);
@@ -49,6 +52,7 @@ export function FavoritesProvider({ children }) {
         deleteSerials,
         checkFavourSerials,
         saveReview,
+        clearFavorites,
       }}
     >
       {children}

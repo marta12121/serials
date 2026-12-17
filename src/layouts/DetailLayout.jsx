@@ -1,7 +1,6 @@
 import { Link, Outlet } from 'react-router-dom';
-import { useFavorites } from '../context/FavoritesContext';
+import FavoritesLink from '../components/FavoritesLink';
 function DetailLayout() {
-  const { likeSerials } = useFavorites();
   return (
     <>
       <div className="header-container">
@@ -10,9 +9,7 @@ function DetailLayout() {
           alt="Logo"
         />
         <div className="btns-container">
-          <Link className="favourite" to="/favourites">
-            ♥ {likeSerials.length > 0 ? likeSerials.length : null}
-          </Link>
+          <FavoritesLink />
           <Link className="backButton" to="/">
             ← На головну
           </Link>
